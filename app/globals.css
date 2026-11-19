@@ -9,8 +9,8 @@
 /* Define custom theme colors and fonts */
 @theme {
   --color-navy: #0E2148;
-  --color-lav: #483AA0;
-  --color-purple: #7965C1;
+  --color-indigo: #483AA0;
+  --color-lav: #7965C1;
   --color-gold: #E3D095;
   --color-white: #ffffff;
 }

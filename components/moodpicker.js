@@ -1,3 +1,7 @@
+/*
+    this script is a react component that allows users to select a mood.
+*/
+
 // use client - indicates that this component should be rendered on the client side
 
 "use client";
@@ -24,8 +28,8 @@ export default function MoodPicker({ onMoodSelect }) {
                 <button
                     key={mood}
                     onClick={() => setSelectedMood(mood)}
-                    className={`rounded-full border border-purple px-4 py-2 m-1 transition-colors duration-200 ${
-                        selectedMood === mood ? "bg-purple text-white" : "hover:bg-lav/25"
+                    className={`rounded-full border border-indigo px-4 py-2 m-1 transition-colors duration-200 ${
+                        selectedMood === mood ? "bg-indigo text-white" : "hover:bg-lav/25"
                     }`}
                 >
                     {mood}
