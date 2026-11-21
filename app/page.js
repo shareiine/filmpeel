@@ -43,10 +43,10 @@ export default function Home() {
       </h1>
       <p className="mt-2 font-bold italic">Peel back your next watch.</p>
 
-      <p className="mt-10 mb-4 font-bold text-purple">Set the mood (or not)</p>
+      <p className="mt-10 mb-4 font-bold text-lav">Set the mood (or not)</p>
       {/* call the MoodPicker component to render the mood selection buttons */}
       <MoodPicker />
-      <p className="mt-10 mb-4 font-bold text-purple">Peel a Card</p>
+      <p className="mt-10 mb-4 font-bold text-lav">Peel a Card</p>
       {/* call the MysteryCard component to render the mystery cards */}
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 justify-items-center gap-6 p-3 sm:grid-cols-2 md:grid-cols-3">
         {films.map((film) => (

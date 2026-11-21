@@ -5,26 +5,57 @@
     Inside the cover: Movie title and poster and where to watch it (streaming service)
 */
 "use client";
+
+import { useState } from "react";
 import styles from "./card.module.css";
 
 
 // component (movie recommendation cards)
 export default function MysteryCard( { film} ) {
+    // define the state for whether the card is revealed or not
+    const [isRevealed, setIsRevealed] = useState(false);
+
     return (
-            <div
-                key={film.id}
-                className={styles.coveredCard}
+            <button
+                onClick={() => setIsRevealed(true)}
+                className={isRevealed ? styles.revealedCard : styles.coveredCard}
             >
-                <span className={styles.questionMark}>?</span>
-                <span className={styles.runtime}>{film.runtime} min</span>
-                <div className={styles.genres} aria-label="Genres">
-                    {film.genre.map((genre) => (
-                        <span className={styles.genre} key={genre}>
-                            {genre}
-                        </span>
-                    ))}
-                </div>
-                <p className={styles.blurb}>{film.blurb}</p>
+                {isRevealed ? <CardReveal film={film} /> : <CardCover film={film} />}
+            </button>
+    );
+}
+
+// function to display the movie title, poster, and where to watch it when the card is revealed
+function CardReveal({ film }) {
+    return (
+        <div className={styles.revealContainer}>
+            <h2 className={styles.movieTitle}>{film.title}</h2>
+            <p className={styles.year}>{film.year}</p>
+            <div className={styles.providers} aria-label="Watch on">
+                {film.provider.map((provider) => (
+                    <span className={styles.provider} key={provider}>
+                        {provider}
+                    </span>
+                ))}
             </div>
+        </div>
+    );
+}
+
+// function to display the covered card with the question mark, genre, and description
+function CardCover({ film }) {
+    return (
+        <div className={styles.coveredContainer}>
+            <span className={styles.questionMark}>?</span>
+            <p className={styles.runtime}>{film.runtime} min</p>
+            <div className={styles.genres} aria-label="Genres">
+                {film.genre.map((genre) => (
+                    <span className={styles.genre} key={genre}>
+                        {genre}
+                    </span>
+                ))}
+            </div>
+            <p className={styles.blurb}>{film.blurb}</p>
+        </div>
     );
 }
