@@ -68,7 +68,7 @@ export default function Home() {
       {/* call the MysteryCard component to render the mystery cards */}
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 justify-items-center gap-6 p-3 sm:grid-cols-2 md:grid-cols-3">
         {filteredFilms.map((film) => (
-            <MysteryCard key={film.id} film={film} />
+            <MysteryCard key={`${selectedMood}-${film.id}`} film={film} />
         ))}
         </div>
     </main>

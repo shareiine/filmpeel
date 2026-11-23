@@ -1,38 +1,48 @@
-.coveredCard {
-    background-color: var(--color-indigo);
-    color: var(--color-white);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
+.card {
     height: 300px;
     width: 250px;
-    outline: 2px solid transparent;
-    outline-offset: -2px;
-    border-radius: 10px;
-    padding: 16px;
+    padding: 0;
     border: 0;
-    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out, outline-color 0.3s ease-in-out;
+    border-radius: 10px;
+    position: relative;
+    background: none;
     font: inherit;
 }
 
-.coveredCard:hover {
+.card:hover .cover {
     outline-color: var(--color-gold);
     box-shadow: 0 10px 30px var(--color-gold);
     transform: translateY(-2px);
     cursor: pointer;
 }
 
-.coveredContainer {
+.card  .cover.peeled{
+    transform: rotate(-15deg) translate(-110%, -20%);
+    opacity: 0.4s ease-in 0.4s;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: none;
+}
+
+.cover {
+    background-color: var(--color-indigo);
+    color: var(--color-white);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    height: 100%;
-    width: 100%;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    border-radius: 10px;
+    padding: 16px;
+    transition: box-shadow 0.3s ease-in-out, transform 0.8s cubic-bezier(0.5, 0, 0.3, 1), outline-color 0.3s ease-in-out, opacity 0.8s ease-in-out;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform-origin: bottom left;
 }
 
-.revealedCard {
+.reveal{
     background-color: var(--color-gold);
     color: var(--color-navy);
     font-weight: 700;
@@ -40,11 +50,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 300px;
-    width: 250px;
     border-radius: 10px;
     padding: 20px;
-    border: 0;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
 

@@ -18,9 +18,10 @@ export default function MysteryCard( { film} ) {
     return (
             <button
                 onClick={() => setIsRevealed(true)}
-                className={isRevealed ? styles.revealedCard : styles.coveredCard}
+                className={styles.card}
             >
-                {isRevealed ? <CardReveal film={film} /> : <CardCover film={film} />}
+                <CardCover film={film} isRevealed={isRevealed}/>
+                <CardReveal film={film}/>
             </button>
     );
 }
@@ -28,7 +29,7 @@ export default function MysteryCard( { film} ) {
 // function to display the movie title, poster, and where to watch it when the card is revealed
 function CardReveal({ film }) {
     return (
-        <div className={styles.revealContainer}>
+        <div className={styles.reveal}>
             <h2 className={styles.movieTitle}>{film.title}</h2>
             <p className={styles.year}>{film.year}</p>
             <div className={styles.providers} aria-label="Watch on">
@@ -43,9 +44,9 @@ function CardReveal({ film }) {
 }
 
 // function to display the covered card with the question mark, genre, and description
-function CardCover({ film }) {
+function CardCover({ film, isRevealed }) {
     return (
-        <div className={styles.coveredContainer}>
+        <div className={`${styles.cover} ${isRevealed ? styles.peeled : ""}`}>
             <span className={styles.questionMark}>?</span>
             <p className={styles.runtime}>{film.runtime} min</p>
             <div className={styles.genres} aria-label="Genres">
@@ -56,6 +57,7 @@ function CardCover({ film }) {
                 ))}
             </div>
             <p className={styles.blurb}>{film.blurb}</p>
+            
         </div>
     );
 }
