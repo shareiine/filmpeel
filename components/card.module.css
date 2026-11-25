@@ -16,9 +16,9 @@
     cursor: pointer;
 }
 
-.card  .cover.peeled{
-    transform: rotate(-15deg) translate(-110%, -20%);
-    opacity: 0.4s ease-in 0.4s;
+.card .cover.peeled{
+    transform: rotate(-25deg) translate(-120%, -40%);
+    opacity: 0;
     pointer-events: none;
     z-index: 10;
     box-shadow: none;
@@ -35,7 +35,7 @@
     outline-offset: -2px;
     border-radius: 10px;
     padding: 16px;
-    transition: box-shadow 0.3s ease-in-out, transform 0.8s cubic-bezier(0.5, 0, 0.3, 1), outline-color 0.3s ease-in-out, opacity 0.8s ease-in-out;
+    transition: box-shadow 0.3s ease-in-out, transform 0.8s cubic-bezier(0.5, 0, 0.3, 1), outline-color 0.3s ease-in-out, opacity 0.4s ease-in 0.4s;
     position: absolute;
     inset: 0;
     z-index: 2;
