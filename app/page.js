@@ -26,12 +26,13 @@ function pickThreeFilms(mood) {
   return shuffledFilms.slice(0, 3);
 }
 
-console.log(pickThreeFilms("Cosy")); // test the function to see if it returns three films based on the selected mood
 export default function Home() {
   // define the state for the selected mood (Random is the default choice)
   const [selectedMood, setSelectedMood] = useState("Random");
   // define the state for the filtered films based on the selected mood
-  const [filteredFilms, setFilteredFilms] = useState(pickThreeFilms(selectedMood));
+  const [filteredFilms, setFilteredFilms] = useState(films.slice(0, 3));
+  // cards should be unpeeled when mood changes or if re-rolled
+  const [rollCount, setRollCount] = useState(0);
 
   // update the filtered films whenever the selected mood changes
   const handleMoodSelect = (mood) => {
@@ -39,7 +40,18 @@ export default function Home() {
     setSelectedMood(mood);
     // update the filtered films based on the selected mood
     setFilteredFilms(pickThreeFilms(mood));
+    // increment the roll count to trigger a re-render of the MysteryCard components
+    setRollCount((count) => count + 1);
   };
+
+  // function to handle the re-roll button click, which will re-roll the cards based on the current selected mood
+  const handleReroll = () => {
+    // update the filtered films based on the current selected mood
+    setFilteredFilms(pickThreeFilms(selectedMood));
+    // increment the roll count to trigger a re-render of the MysteryCard components
+    setRollCount((count) => count + 1);
+  };
+  
 
   return (
     <main className="min-h-screen px-6 py-12 text-center">
@@ -55,14 +67,14 @@ export default function Home() {
       {/* call the MysteryCard component to render the mystery cards */}
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 justify-items-center gap-6 p-3 sm:grid-cols-2 md:grid-cols-3">
         {filteredFilms.map((film) => (
-            <MysteryCard key={`${selectedMood}-${film.id}`} film={film} />
+            <MysteryCard key={`${rollCount}-${film.id}`} film={film} />
         ))}
       </div>
       {/* create a button to re-roll the cards */}
       <div className="mt-10">
         <p className="mt-10 mb-4 font-bold text-lav">Not Feeling These?</p>
         <button
-          onClick={() => setFilteredFilms(pickThreeFilms(selectedMood))}
+          onClick={handleReroll}
           className="rounded-full border border-gold px-4 py-2 transition-colors duration-200 hover:bg-gold/25"
         >
           Roll Again
