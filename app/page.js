@@ -63,7 +63,7 @@ export default function Home() {
         <p className="mt-10 mb-4 font-bold text-lav">Not Feeling These?</p>
         <button
           onClick={() => setFilteredFilms(pickThreeFilms(selectedMood))}
-          className="rounded-full border border-gold px- py-2 transition-colors duration-200 hover:bg-gold/25"
+          className="rounded-full border border-gold px-4 py-2 transition-colors duration-200 hover:bg-gold/25"
         >
           Roll Again
         </button>
