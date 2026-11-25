@@ -1,0 +1,306 @@
+{
+    "films": [
+        {
+            "id": 1,
+            "title": "The Great Adventure",
+            "year": 2023,
+            "mood": "Cosy",
+            "genre": [
+                "Action",
+                "Adventure"
+            ],
+            "blurb": "A thrilling adventure of a lifetime.",
+            "runtime": 120,
+            "provider": [
+                "Netflix",
+                "Hulu"
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Romantic Getaway",
+            "year": 2022,
+            "mood": "Cry-worthy",
+            "genre": [
+                "Romance",
+                "Comedy"
+            ],
+            "blurb": "A heartwarming romantic comedy.",
+            "runtime": 95,
+            "provider": [
+                "Amazon Prime",
+                "Disney+"
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Mystery of the Lost City",
+            "year": 2021,
+            "mood": "Unhinged",
+            "genre": [
+                "Mystery",
+                "Thriller"
+            ],
+            "blurb": "An edge-of-your-seat mystery thriller.",
+            "runtime": 110,
+            "provider": [
+                "HBO Max",
+                "Apple TV+"
+            ]
+        },
+        {
+            "id": 4,
+            "title": "My Neighbor Totoro",
+            "year": 1988,
+            "mood": "Cosy",
+            "genre": [
+                "Animation",
+                "Fantasy"
+            ],
+            "blurb": "A small town, a big forest, and a neighbour you won't forget. Best with tea and rain.",
+            "runtime": 86,
+            "provider": [
+                "Netflix"
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Paddington 2",
+            "year": 2017,
+            "mood": "Cosy",
+            "genre": [
+                "Comedy",
+                "Family"
+            ],
+            "blurb": "A very polite bear, a missing pop-up book, and marmalade that could change a prison.",
+            "runtime": 104,
+            "provider": [
+                "Netflix"
+            ]
+        },
+        {
+            "id": 6,
+            "title": "Chef",
+            "year": 2014,
+            "mood": "Cosy",
+            "genre": [
+                "Comedy",
+                "Drama"
+            ],
+            "blurb": "A tiny food truck, a stubborn cook, and a road trip that fixes more than hunger.",
+            "runtime": 114,
+            "provider": [
+                "Prime Video"
+            ]
+        },
+        {
+            "id": 7,
+            "title": "Kiki's Delivery Service",
+            "year": 1989,
+            "mood": "Cosy",
+            "genre": [
+                "Animation",
+                "Fantasy"
+            ],
+            "blurb": "A young witch, a new seaside town, and a broom that only works when she believes.",
+            "runtime": 103,
+            "provider": [
+                "Netflix"
+            ]
+        },
+        {
+            "id": 8,
+            "title": "Up",
+            "year": 2009,
+            "mood": "Cry-worthy",
+            "genre": [
+                "Animation",
+                "Adventure"
+            ],
+            "blurb": "An old man, a house, and a promise. The first ten minutes alone will ruin you.",
+            "runtime": 96,
+            "provider": [
+                "Disney+"
+            ]
+        },
+        {
+            "id": 9,
+            "title": "Aftersun",
+            "year": 2022,
+            "mood": "Cry-worthy",
+            "genre": [
+                "Drama"
+            ],
+            "blurb": "A father and daughter on a holiday she'll only understand years later.",
+            "runtime": 101,
+            "provider": [
+                "Prime Video"
+            ]
+        },
+        {
+            "id": 10,
+            "title": "Coco",
+            "year": 2017,
+            "mood": "Cry-worthy",
+            "genre": [
+                "Animation",
+                "Family"
+            ],
+            "blurb": "A boy who loves music, a family who bans it, and a song that crosses worlds.",
+            "runtime": 105,
+            "provider": [
+                "Disney+"
+            ]
+        },
+        {
+            "id": 11,
+            "title": "The Fault in Our Stars",
+            "year": 2014,
+            "mood": "Cry-worthy",
+            "genre": [
+                "Romance",
+                "Drama"
+            ],
+            "blurb": "Two teens meet in a support group and decide to live loudly anyway. Bring tissues.",
+            "runtime": 126,
+            "provider": [
+                "Disney+"
+            ]
+        },
+        {
+            "id": 12,
+            "title": "Parasite",
+            "year": 2019,
+            "mood": "Unhinged",
+            "genre": [
+                "Thriller",
+                "Comedy"
+            ],
+            "blurb": "A family slips into a house they don't own. Things get very messy, very fast.",
+            "runtime": 132,
+            "provider": [
+                "Neon"
+            ]
+        },
+        {
+            "id": 13,
+            "title": "Everything Everywhere All at Once",
+            "year": 2022,
+            "mood": "Unhinged",
+            "genre": [
+                "Sci-Fi",
+                "Action"
+            ],
+            "blurb": "Taxes, a laundromat, and infinite universes. Also: hot-dog fingers.",
+            "runtime": 139,
+            "provider": [
+                "Prime Video"
+            ]
+        },
+        {
+            "id": 14,
+            "title": "Get Out",
+            "year": 2017,
+            "mood": "Unhinged",
+            "genre": [
+                "Horror",
+                "Thriller"
+            ],
+            "blurb": "A weekend visit to meet the partner's parents. The hospitality feels… off.",
+            "runtime": 104,
+            "provider": [
+                "Netflix"
+            ]
+        },
+        {
+            "id": 15,
+            "title": "Knives Out",
+            "year": 2019,
+            "mood": "Unhinged",
+            "genre": [
+                "Mystery",
+                "Comedy"
+            ],
+            "blurb": "A rich family, a dead patriarch, and a detective with a very particular accent.",
+            "runtime": 130,
+            "provider": [
+                "Prime Video"
+            ]
+        },
+        {
+            "id": 16,
+            "title": "Inception",
+            "year": 2010,
+            "mood": "Mind-bending",
+            "genre": [
+                "Sci-Fi",
+                "Thriller"
+            ],
+            "blurb": "Dreams within dreams, and a spinning object that may or may not stop.",
+            "runtime": 148,
+            "provider": [
+                "Netflix"
+            ]
+        },
+        {
+            "id": 17,
+            "title": "Eternal Sunshine of the Spotless Mind",
+            "year": 2004,
+            "mood": "Mind-bending",
+            "genre": [
+                "Sci-Fi",
+                "Romance"
+            ],
+            "blurb": "A breakup so bad they erase each other. Memories have other plans.",
+            "runtime": 108,
+            "provider": [
+                "Neon"
+            ]
+        },
+        {
+            "id": 18,
+            "title": "Memento",
+            "year": 2000,
+            "mood": "Mind-bending",
+            "genre": [
+                "Mystery",
+                "Thriller"
+            ],
+            "blurb": "A man with no short-term memory, told backwards. Trust nobody, including him.",
+            "runtime": 113,
+            "provider": [
+                "Prime Video"
+            ]
+        },
+        {
+            "id": 19,
+            "title": "Arrival",
+            "year": 2016,
+            "mood": "Mind-bending",
+            "genre": [
+                "Sci-Fi",
+                "Drama"
+            ],
+            "blurb": "Strange ships land around the world. The hardest part is learning to say hello.",
+            "runtime": 116,
+            "provider": [
+                "Netflix"
+            ]
+        },
+        {
+            "id": 20,
+            "title": "Interstellar",
+            "year": 2014,
+            "mood": "Mind-bending",
+            "genre": [
+                "Sci-Fi",
+                "Adventure"
+            ],
+            "blurb": "A dying Earth, a wormhole, and time that moves differently for those who leave.",
+            "runtime": 169,
+            "provider": [
+                "Prime Video"
+            ]
+        }
+    ]
+}

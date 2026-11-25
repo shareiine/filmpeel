@@ -1,0 +1,19 @@
+steps/process taken:
+1. conceptualised the project
+- stemmed from personal experience of taking too long to watch a movie from a streaming site
+- original idea is to use letterboxd's top comments as blurbs
+- technologies/frameworks/tools to use
+2. created the layout/design
+- chose colour theme, interactions, etc.
+- designed through figma
+3. coined the website name
+- should've been "reeldeal" and has a flipping motion
+- initial names is already used by others
+- decided to change the name and animation
+4. developed the initial UI
+- added the website name, other texts
+- added the filter buttons
+5. card creation
+- defined three test information
+- developed the cards
+6. connected the cards to the selected moods by assigning specific genre

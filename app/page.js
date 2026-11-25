@@ -7,52 +7,39 @@
 import { useState } from "react";
 import MoodPicker from "@/components/moodpicker";
 import MysteryCard from "@/components/mysterycard";
+import data from "@/data/test_films.json";
 
-// test 3 films
-const film1 = {
-  id: 1,
-  title: "The Great Adventure",
-  year: 2023,
-  mood: "Cosy",
-  genre: ["Action", "Adventure"],
-  blurb: "A thrilling adventure of a lifetime.",
-  runtime: 120,
-  provider: ["Netflix", "Hulu"],
-};
+const films = data.films;
 
-const film2 = {
-  id: 2,
-  title: "Romantic Getaway",
-  year: 2022,
-  mood: "Cry-worthy",
-  genre: ["Romance", "Comedy"],
-  blurb: "A heartwarming romantic comedy.",
-  runtime: 95,
-  provider: ["Amazon Prime", "Disney+"],
-};
+// function to pick three films from the filtered list depending on the selected mood
+function pickThreeFilms(mood) {
+  const filteredFilms =
+    mood === "Random"
+      // if the mood is Random, return all films
+      ? films
+      // if the mood is not Random, filter the films based on the selected mood
+      : films.filter((film) => film.mood === mood);
 
-const film3 = {
-  id: 3,
-  title: "Mystery of the Lost City",
-  year: 2021,
-  mood: "Unhinged",
-  genre: ["Mystery", "Thriller"],
-  blurb: "An edge-of-your-seat mystery thriller.",
-  runtime: 110,
-  provider: ["HBO Max", "Apple TV+"],
-};
+  // make a copy of the filtered films to avoid mutating the original array
+  const shuffledFilms = [...filteredFilms].sort(() => 0.5 - Math.random());
+  // takes the first three films from the shuffled list and returns them
+  return shuffledFilms.slice(0, 3);
+}
 
-const films = [film1, film2, film3];
-
+console.log(pickThreeFilms("Cosy")); // test the function to see if it returns three films based on the selected mood
 export default function Home() {
   // define the state for the selected mood (Random is the default choice)
   const [selectedMood, setSelectedMood] = useState("Random");
+  // define the state for the filtered films based on the selected mood
+  const [filteredFilms, setFilteredFilms] = useState(pickThreeFilms(selectedMood));
 
-  // filter the films based on the selected mood (if not Random)
-  const filteredFilms =
-    selectedMood === "Random"
-      ? films
-      : films.filter((film) => film.mood === selectedMood);
+  // update the filtered films whenever the selected mood changes
+  const handleMoodSelect = (mood) => {
+    // update the selected mood state
+    setSelectedMood(mood);
+    // update the filtered films based on the selected mood
+    setFilteredFilms(pickThreeFilms(mood));
+  };
 
   return (
     <main className="min-h-screen px-6 py-12 text-center">
@@ -63,14 +50,24 @@ export default function Home() {
 
       <p className="mt-10 mb-4 font-bold text-lav">Set the mood (or not)</p>
       {/* call the MoodPicker component to render the mood selection buttons */}
-      <MoodPicker selectedMood={selectedMood} onMoodSelect={setSelectedMood} />
+      <MoodPicker selectedMood={selectedMood} onMoodSelect={handleMoodSelect} />
       <p className="mt-10 mb-4 font-bold text-lav">Peel a Card</p>
       {/* call the MysteryCard component to render the mystery cards */}
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 justify-items-center gap-6 p-3 sm:grid-cols-2 md:grid-cols-3">
         {filteredFilms.map((film) => (
             <MysteryCard key={`${selectedMood}-${film.id}`} film={film} />
         ))}
-        </div>
+      </div>
+      {/* create a button to re-roll the cards */}
+      <div className="mt-10">
+        <p className="mt-10 mb-4 font-bold text-lav">Not Feeling These?</p>
+        <button
+          onClick={() => setFilteredFilms(pickThreeFilms(selectedMood))}
+          className="rounded-full border border-gold px- py-2 transition-colors duration-200 hover:bg-gold/25"
+        >
+          Roll Again
+        </button>
+      </div>
     </main>
   );
 }
