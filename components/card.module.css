@@ -1,3 +1,9 @@
+@property --peel {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 28px;
+}
+
 .card {
     height: 300px;
     width: 250px;
@@ -7,21 +13,23 @@
     position: relative;
     background: none;
     font: inherit;
+    transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0px 0px 20px 5px var(--color-gold);
+    transform: translateY(-2px);
 }
 
 .card:hover .cover {
-    outline-color: var(--color-gold);
-    box-shadow: 0 10px 30px var(--color-gold);
-    transform: translateY(-2px);
     cursor: pointer;
+    --peel: 44px;
 }
 
 .card .cover.peeled{
-    transform: rotate(-25deg) translate(-120%, -40%);
-    opacity: 0;
     pointer-events: none;
     z-index: 10;
-    box-shadow: none;
+    --peel: 560px;
 }
 
 .cover {
@@ -31,34 +39,30 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    outline: 2px solid transparent;
-    outline-offset: -2px;
     border-radius: 10px;
     padding: 16px;
-    transition: box-shadow 0.3s ease-in-out, transform 0.8s cubic-bezier(0.5, 0, 0.3, 1), outline-color 0.3s ease-in-out, opacity 0.4s ease-in 0.4s;
+    transition: transform 0.3s ease-in-out, --peel 0.9s cubic-bezier(0.5, 0, 0.3, 1);
     position: absolute;
     inset: 0;
     z-index: 2;
-    transform-origin: bottom left;
+    clip-path: polygon(
+        calc(100% - var(--peel) - 2000px) -2000px,
+        calc(100% - var(--peel) + 2000px) 2000px,
+        -2000px 2000px
+    );
 }
 
 .cover::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(225deg, var(--color-navy) 50%, var(--color-gold) 50%);
-    border-bottom-left-radius: 6px;
-    border-top-right-radius: 10px;
-    box-shadow: 0 2px 4px var(--color-navy);
-    transition: width 0.25s ease, height 0.25s ease;
-}
-
-.card:hover .cover::after {
-    width: 44px;
-    height: 44px;
+    inset: 0;
+    border-radius: 10px;
+    clip-path: polygon(
+        calc(100% - var(--peel)) 0,
+        100% var(--peel),
+        calc(100% - var(--peel)) var(--peel)
+    );
+    background: linear-gradient(225deg, var(--color-white) 0%, #d9d2f2 45%, var(--color-lav) 100%);
 }
 
 .reveal{

@@ -17,3 +17,4 @@ steps/process taken:
 - defined three test information
 - developed the cards
 6. connected the cards to the selected moods by assigning specific genre
+7. fixed the peel animation

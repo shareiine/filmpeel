@@ -72,7 +72,7 @@ export default function Home() {
       </div>
       {/* create a button to re-roll the cards */}
       <div className="mt-10">
-        <p className="mt-10 mb-4 font-bold text-lav">Not Feeling These?</p>
+        <p className="mb-4 font-bold text-lav">Not Feeling These?</p>
         <button
           onClick={handleReroll}
           className="rounded-full border border-gold px-4 py-2 transition-colors duration-200 hover:bg-gold/25"
